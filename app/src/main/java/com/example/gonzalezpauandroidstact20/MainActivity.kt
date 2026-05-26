@@ -7,7 +7,7 @@ import android.widget.TextView
 import kotlinx.coroutines.*
 
 class MainActivity : AppCompatActivity() {
-    private val activityScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
+    private val activityScope = CoroutineScope(Dispatchers.Main)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -38,5 +38,10 @@ class MainActivity : AppCompatActivity() {
                     txtStatus.text = "Descarregat correctament!"
             }
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        activityScope.cancel()
     }
 }
